@@ -802,13 +802,49 @@
         root.scrollIntoView({ block: 'start' });   // the toolbar is stuck: show the matches from their start
       // the address follows the filter once typing pauses (not on every keystroke)
       clearTimeout(input._urlTimer);
-      input._urlTimer = setTimeout(() => {
-        if (!document.body.contains(input)) return;
-        const v = input.value.trim();
-        history.replaceState(null, '', `#/${lang}/names` + (v ? '/' + encodeURIComponent(v) : ''));
-      }, 900);
+      input._urlTimer = setTimeout(() => { if (document.body.contains(input)) saveNamesState(); }, 900);
     }
+    // the history entry keeps the filter, the surnames / people opened and the scroll position, so that
+    // "back" from an article returns to the same list with the same names open
+    // (the rows above are built lazily and change height, so the clicked surname's place on the screen is kept
+    // too, and the page is lined up by it rather than by the raw scroll offset)
+    function saveNamesState(anchor) {
+      const v = input.value.trim();
+      const open = [...root.querySelectorAll('.nm-sur[open]')].map(d => ({
+        i: +d.dataset.i, p: [...d.querySelectorAll('.nm-per[open]')].map(x => +x.dataset.p) }));
+      const a = anchor ? { i: +anchor.dataset.i, top: anchor.getBoundingClientRect().top } : null;
+      history.replaceState({ names: { q: v, open, y: scrollY, a } }, '', `#/${lang}/names` + (v ? '/' + encodeURIComponent(v) : ''));
+    }
+    root.addEventListener('click', ev => {
+      const link = ev.target.closest('.nm-refs a');
+      if (!link) return;
+      clearTimeout(input._urlTimer);
+      saveNamesState(link.closest('.nm-sur'));   // runs before the link changes the hash, so it lands on the entry "back" returns to
+    }, true);
     if (q) applyFilter(); else renderIndex(list);
+    const st = history.state && history.state.names;
+    if (st && st.q === q.trim()) {
+      for (const o of st.open || []) {
+        const x = list.find(x => x.i === o.i);
+        if (!x) continue;
+        let d = root.querySelector(`.nm-sur[data-i="${o.i}"]`);
+        if (!d) { fillSection([...root.querySelectorAll('.names-letter')].find(s => s.dataset.letter === x.L)); d = root.querySelector(`.nm-sur[data-i="${o.i}"]`); }
+        if (!d) continue;
+        fillSurname(d);
+        for (const pi of o.p || []) { const pd = d.querySelector(`.nm-per[data-p="${pi}"]`); if (pd) pd.open = true; }
+        d.open = true;
+      }
+      // every section above the clicked surname is built first, so the page doesn't shift once it is lined up
+      const anchorSec = st.a && root.querySelector(`.nm-sur[data-i="${st.a.i}"]`)?.closest('.names-letter');
+      if (anchorSec) for (const s of root.querySelectorAll('.names-letter')) { if (s === anchorSec) break; fillSection(s); }
+      const place = () => {
+        const d = st.a && root.querySelector(`.nm-sur[data-i="${st.a.i}"]`);
+        if (d) window.scrollBy(0, d.getBoundingClientRect().top - st.a.top);
+        else window.scrollTo(0, st.y || 0);
+      };
+      requestAnimationFrame(place);
+      setTimeout(place, 400);   // once the sections that came into view have been built
+    }
   }
 
   function aboutView() {
