@@ -510,7 +510,7 @@
       const el = app.querySelector('[data-item-id="' + itemId + '"]');
       if (el) {
         el.open = true;
-        requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
       }
     }
   }
