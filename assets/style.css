@@ -83,6 +83,19 @@ a:hover { text-decoration: underline; text-underline-offset: .15em; }
   direction: ltr;
   text-align: left;
   margin-bottom: .35rem;
+  display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+}
+/* (unused since the Zagłębie header took over the languages) the wider project, on the side opposite the flags */
+.umbrella {
+  font-size: .8rem; color: var(--muted); text-decoration: none;
+  text-align: start; line-height: 1.3;
+}
+.umbrella b { font-weight: 500; color: var(--ink); }
+.umbrella:hover, .umbrella:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.umbrella .u-short { display: none; white-space: nowrap; }
+@media (max-width: 760px) {
+  .umbrella .u-full { display: none; }
+  .umbrella .u-short { display: inline; }
 }
 .lang-switch { display: inline-flex; gap: .35rem; }
 .lang-switch button {
@@ -156,6 +169,30 @@ html[lang="en"] .ed-stamp, html[lang="pl"] .ed-stamp { text-transform: uppercase
   .edition-bar { justify-content: center; text-align: center; font-size: .82rem; }
   .ed-updated { margin-inline: auto; }
 }
+
+/* ---------- the Zagłębie project's header, the same as on zaglebie-records.pages.dev (sosnowiec/lists/app.css + nav.js) ---------- */
+.zg-top, .zg-crumbs { font-family: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+.zg-top { background: #22201c; color: #f7f1e6; }
+.zg-top-in { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.zg-brand { color: inherit; text-decoration: none; font: 600 18px/1.2 "Frank Ruhl Libre", Georgia, "Times New Roman", serif; min-width: 0; }
+.zg-brand:hover { color: #fff; text-decoration: none; }
+.zg-langs { display: flex; gap: 2px; background: rgba(255,255,255,.1); border-radius: 8px; padding: 2px; flex: none; }
+.zg-langs button { border: 0; background: none; color: #e9e1d2; padding: 5px 10px; border-radius: 6px; cursor: pointer; font: 400 14px/1.5 "Heebo", system-ui, sans-serif; }
+.zg-langs button[aria-pressed="true"] { background: #f7f1e6; color: #22201c; font-weight: 600; }
+.zg-sections { background: #34302a; }
+.zg-sections-in { max-width: 1180px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.zg-sections-in::-webkit-scrollbar { display: none; }
+.zg-sections a { color: #e9e1d2; text-decoration: none; padding: 9px 11px; font-size: 14px; white-space: nowrap; border-bottom: 3px solid transparent; }
+.zg-sections a:hover { color: #fff; text-decoration: none; }
+.zg-sections a[aria-current="page"] { color: #fff; font-weight: 600; border-bottom-color: #f7f1e6; }
+.zg-sections .up { opacity: .8; }
+.zg-sections .town { font-weight: 600; }
+.zg-sections .about-tab { margin-inline-start: auto; opacity: .85; }
+.zg-crumbs-in { max-width: 1180px; margin: 0 auto; padding: 20px 16px 0; font-size: 14px; color: #6b655b; display: flex; flex-wrap: wrap; gap: 6px; }
+.zg-crumbs a { color: #6b655b; text-decoration: underline; }
+.zg-crumbs a:hover { color: #22201c; }
+@media (max-width: 640px) { .zg-langs button { padding: 5px 8px; font-size: 13px; } .zg-brand { font-size: 16px; } }
+@media (max-width: 560px) { .zg-sections a { padding: 8px 8px; font-size: 13px; } .zg-brand { font-size: 15px; } }
 
 /* the section index stays at the top of the window while the page scrolls */
 .nav-bar {
@@ -482,6 +519,7 @@ html:not(.is-local) .badge.reviewed { display: none; }
 .about h1 { text-align: center; border-block: 3px double var(--rule); padding: .45rem 0 .5rem; }
 .about p { max-width: 46rem; text-align: justify; }
 
+.footer-project { display: block; margin-top: .35rem; }
 .site-footer {
   max-width: 1040px; margin: 0 auto;
   border-top: 3px double var(--rule);
@@ -645,7 +683,7 @@ h1 + .search-box { margin-top: 0; }
   .ip-num { display: none; }
 }
 @media print {
-  .issue-pager, .lang-bar, .to-top { display: none; }
+  .issue-pager, .lang-bar, .to-top, .zg-top, .zg-crumbs { display: none; }
   .nav-bar, .names-tools { position: static; }
   body::before, body::after { display: none; }
 }

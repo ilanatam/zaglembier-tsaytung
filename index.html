@@ -30,18 +30,24 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Poltawski+Nowy:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=d6da9f3f">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;600;700;900&family=Heebo:wght@400;500;600&family=Poltawski+Nowy:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=f54e11dc">
 </head>
 <body>
-<header class="site-header">
-  <div class="lang-bar">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button data-lang="he" onclick="__zcSetLang('he')"><span class="flag" aria-hidden="true">🇮🇱</span><span class="lang-name">עברית</span></button>
-      <button data-lang="en" onclick="__zcSetLang('en')"><span class="flag" aria-hidden="true">🇬🇧</span><span class="lang-name">English</span></button>
-      <button data-lang="pl" onclick="__zcSetLang('pl')"><span class="flag" aria-hidden="true">🇵🇱</span><span class="lang-name">Polski</span></button>
+<!-- the Zagłębie project's own header (same as zaglebie-records.pages.dev): site name + languages, town tabs, breadcrumbs -->
+<div class="zg-top">
+  <div class="zg-top-in">
+    <a class="zg-brand" id="zg-brand" href="https://zaglebie-records.pages.dev/?lang=he"></a>
+    <div class="zg-langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" onclick="__zcSetLang('en')">EN</button>
+      <button type="button" data-lang="he" lang="he" onclick="__zcSetLang('he')">עב</button>
+      <button type="button" data-lang="pl" lang="pl" onclick="__zcSetLang('pl')">PL</button>
     </div>
   </div>
+  <nav class="zg-sections" id="zg-sections"><div class="zg-sections-in" id="zg-sections-in"></div></nav>
+</div>
+<div class="zg-crumbs" id="zg-crumbs"></div>
+<header class="site-header">
   <a href="#/" class="brand" aria-label="זאגלעמביער צייטונג">
     <img class="brand-logo" src="assets/logo.svg" alt="זאַגלעמביער צײַטונג" width="1710" height="514">
     <span class="brand-sub" id="brand-sub">פרויקט תרגום העיתון · בנדין, פולין · 1929–1937</span>
@@ -66,7 +72,8 @@
 <button type="button" class="to-top" id="to-top" hidden><span aria-hidden="true">↑</span></button>
 <footer class="site-footer">
   <span id="site-footer-text"></span>
+  <span class="footer-project" id="site-footer-project"></span>
 </footer>
-<script src="assets/app.js?v=65df027c"></script>
+<script src="assets/app.js?v=c3ca1471"></script>
 </body>
 </html>

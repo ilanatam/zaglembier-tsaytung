@@ -63,6 +63,7 @@
         <p>התרגום נעשה באופן הדרגתי, וגיליונות חדשים עולים לאתר בהדרגה. בהדרגה נשפר גם את איכות ה־OCR.</p>
         <p>את הפרויקט עושה אילנה אורן תמיר, שאביה היה צאצא למשפחת גוטמן בבנדין. הפרויקט נולד בעקבות ביקור בבנדין וקבלת השראה מפרויקט ההנצחה של הקהילה היהודית בבנדין המרשים מאד של אדם שידלובסקי מ<a href="https://www.facebook.com/BedzinJerusalemOfZaglembie" target="_blank" rel="noopener">עמותת רות׳קה לסקר</a> (Fundacja Rutki Laskier).</p>
         <p>ליצירת קשר: <a href="mailto:ilanatamir@gmail.com">ilanatamir@gmail.com</a></p>`,
+      footerProject: 'העיתון הוא חלק מהפרויקט <a href="%URL%">„זכרון הקהילה היהודית של זאגלמביה”</a>: רשימות, מסמכים וספרי יזכור מכל עיירות האזור.',
       footer: 'המקור הסרוק: <a href="https://www.nli.org.il/he/newspapers/zaglembiercajtung" target="_blank" rel="noopener">אוסף העיתונות, הספרייה הלאומית</a>'
     },
     en: {
@@ -124,6 +125,7 @@
         <p>The translation is being done gradually, and new issues are added to the site gradually. Over time we will also gradually improve the quality of the OCR.</p>
         <p>The project is the work of Ilana Oren Tamir, whose father was a descendant of the Gutman family of Będzin. It grew out of a visit to Będzin and was inspired by the very impressive project commemorating Będzin's Jewish community, led by Adam Szydłowski of the <a href="https://www.facebook.com/BedzinJerusalemOfZaglembie" target="_blank" rel="noopener">Rutka Laskier Foundation</a> (Fundacja Rutki Laskier).</p>
         <p>Contact: <a href="mailto:ilanatamir@gmail.com">ilanatamir@gmail.com</a></p>`,
+      footerProject: 'The newspaper is part of <a href="%URL%">“Memory of the Jewish Community of Zagłębie”</a>: lists, documents and yizkor books from all the towns of the region.',
       footer: 'Original scans: <a href="https://www.nli.org.il/he/newspapers/zaglembiercajtung" target="_blank" rel="noopener">JPress, National Library of Israel</a>'
     },
     pl: {
@@ -185,6 +187,7 @@
         <p>Tłumaczenie powstaje stopniowo, a nowe numery są stopniowo dodawane do serwisu. Stopniowo będziemy też poprawiać jakość OCR.</p>
         <p>Projekt prowadzi Ilana Oren Tamir, której ojciec był potomkiem rodziny Gutmanów z Będzina. Pomysł narodził się po wizycie w Będzinie, z inspiracji bardzo imponującym projektem upamiętniania będzińskiej społeczności żydowskiej, prowadzonym przez Adama Szydłowskiego z <a href="https://www.facebook.com/BedzinJerusalemOfZaglembie" target="_blank" rel="noopener">Fundacji Rutki Laskier</a>.</p>
         <p>Kontakt: <a href="mailto:ilanatamir@gmail.com">ilanatamir@gmail.com</a></p>`,
+      footerProject: 'Gazeta jest częścią projektu <a href="%URL%">„Pamięć społeczności żydowskiej Zagłębia”</a>: wykazy, dokumenty i księgi pamięci ze wszystkich miast regionu.',
       footer: 'Oryginalne skany: <a href="https://www.nli.org.il/he/newspapers/zaglembiercajtung" target="_blank" rel="noopener">JPress, Biblioteka Narodowa Izraela</a>'
     }
   };
@@ -252,6 +255,45 @@
     btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.scrollY > innerHeight * 4 ? 'auto' : 'smooth' }));
   })();
 
+  // ---------- the Zagłębie project's header (mirrors SITE / TOWNS / REGION in zaglebie-records nav.js; keep in step) ----------
+  const ZG = {
+    url: 'https://zaglebie-records.pages.dev/',
+    he: { site: 'זכרון הקהילה היהודית של זאגלמביה, פולין', home: 'כל זאגלמביה', about: 'אודות', paper: 'זאגלעמביער צייטונג' },
+    en: { site: 'Memory of the Jewish Community of Zagłębie, Poland', home: 'All of Zagłębie', about: 'About', paper: 'Zaglembier Tsaytung' },
+    pl: { site: 'Pamięć społeczności żydowskiej Zagłębia, Polska', home: 'Całe Zagłębie', about: 'O projekcie', paper: 'Zaglembier Cajtung' },
+    towns: [
+      { id: 'sosnowiec', he: 'סוסנוביץ', en: 'Sosnowiec', pl: 'Sosnowiec' },
+      { id: 'bedzin', he: 'בנדין', en: 'Będzin', pl: 'Będzin' },
+      { id: 'zawiercie', he: 'זאווירצ׳ה', en: 'Zawiercie', pl: 'Zawiercie' },
+      { id: 'slawkow', he: 'סלבקוב', en: 'Sławków', pl: 'Sławków' },
+    ],
+  };
+  const zgUrl = path => ZG.url + path + (lang === 'en' ? '' : '?lang=' + lang);
+  function applyZagHeader() {
+    const z = ZG[lang] || ZG.en;
+    const brand = document.getElementById('zg-brand');
+    if (brand) { brand.href = zgUrl(''); brand.textContent = z.site; }
+    const tabs = document.getElementById('zg-sections-in');
+    if (tabs) {
+      document.getElementById('zg-sections').setAttribute('aria-label', z.site);
+      // the paper is a region-wide collection, so "All of Zagłębie" is the current tab (as on the Zagłębie site)
+      tabs.innerHTML = `<a class="up" href="${zgUrl('')}" aria-current="page">${esc(z.home)}</a>` +
+        ZG.towns.map(t => `<a class="town" href="${zgUrl(t.id + '/')}">${esc(t[lang] || t.en)}</a>`).join('') +
+        `<a class="about-tab" href="${zgUrl('about/')}">${esc(z.about)}</a>`;
+    }
+    setCrumbs();
+  }
+  // breadcrumbs: All of Zagłębie › Zaglembier Tsaytung › (the view: an issue, search, names…)
+  let crumbLeaf = '';
+  function setCrumbs(leaf) {
+    if (leaf !== undefined) crumbLeaf = leaf;
+    const el = document.getElementById('zg-crumbs');
+    if (!el) return;
+    const z = ZG[lang] || ZG.en;
+    el.innerHTML = `<div class="zg-crumbs-in"><a href="${zgUrl('')}">${esc(z.home)}</a><span>›</span>` +
+      (crumbLeaf ? `<a href="#/${lang}/">${esc(z.paper)}</a><span>›</span><span>${esc(crumbLeaf)}</span>` : `<span>${esc(z.paper)}</span>`) + '</div>';
+  }
+
   function applyChrome() {
     document.documentElement.lang = lang;
     document.documentElement.dir = T().dir;
@@ -270,10 +312,15 @@
     const brand = document.querySelector('a.brand');
     if (brand) brand.setAttribute('href', `#/${lang}/`);
     document.getElementById('site-footer-text').innerHTML = T().footer;
+    // the wider project this paper belongs to (Zagłębie site: ?lang=he|pl, no parameter for English)
+    const projUrl = 'https://zaglebie-records.pages.dev/' + (lang === 'en' ? '' : '?lang=' + lang);
+    applyZagHeader();
+    const fp = document.getElementById('site-footer-project');
+    if (fp) fp.innerHTML = T().footerProject.replace('%URL%', projUrl);
     const top = document.getElementById('to-top');
     if (top) { top.title = T().toTop; top.setAttribute('aria-label', T().toTop); }
-    document.querySelectorAll('.lang-switch button').forEach(b => {
-      b.classList.toggle('active', b.dataset.lang === lang);
+    document.querySelectorAll('.zg-langs button').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
     applyEdition();
   }
@@ -984,6 +1031,8 @@
     const section = parts[0] || '';
     // leaving the issue view forgets it, so that entering an issue (even the same one again) always opens at the top
     if (section !== 'issue') lastShownIssue = null;
+    setCrumbs(section === 'issue' && parts[1] ? T().issueTitle(fmtDate(parts[1])) :
+      ({ search: T().navSearch, keywords: T().navKeywords, names: T().navNames, about: T().navAbout })[section] || '');
     if (section === 'issue' && parts[1]) return issueView(parts[1], parts[2] || null);
     if (section === 'search') return searchView(parts[1] ? decodeURIComponent(parts.slice(1).join('/')) : '');
     if (section === 'keywords') return keywordsView();
