@@ -325,16 +325,12 @@
     applyEdition();
   }
 
-  // "work in progress" line under the nameplate: how many issues are up so far + last update
+  // the site's last-update date, shown at the bottom of the About page
   function applyEdition() {
-    const stamp = document.getElementById('ed-stamp');
-    if (!stamp) return;
-    stamp.textContent = T().wipStamp;
+    const upd = document.getElementById('about-updated');
+    if (!upd) return;
     if (!DB) { loadDB().then(applyEdition).catch(() => {}); return; }
     const np = DB.newspaper || {};
-    const n = np.issuesWithContent ?? DB.issues.filter(it => it.hasContent).length;
-    document.getElementById('ed-text').textContent = T().wipText(n, np.issueCount);
-    const upd = document.getElementById('ed-updated');
     if (np.lastUpdated) {
       upd.textContent = T().lastUpdated(fmtDate(np.lastUpdated));
       upd.setAttribute('datetime', np.lastUpdated);
@@ -414,6 +410,7 @@
       for (const it of byYear[y]) {
         const has = it.hasContent;
         const pct = has ? (it.translationPct ?? 0) : 0;
+        const done = has && !it.missing && pct >= 100;   // a finished issue: no progress gauge
         const barCls = !has ? 'none' : pct >= 100 ? 'full' : pct > 0 ? 'part' : 'none';
         // an issue missing from the library's archive: no gauge, just a label
         const pctText = it.missing ? T().missingIssue : has ? `${pct}%` : T().notProcessed;
@@ -422,10 +419,10 @@
           <a href="#/${lang}/issue/${it.date}">
             <span class="ir-num">${T().issueNo(it.num)}</span>
             <span class="ir-date">${fmtDate(it.date)}</span>
-            <span class="ir-prog" title="${esc(title)}">
+            ${done ? '' : `<span class="ir-prog" title="${esc(title)}">
               <span class="ir-bar"><span class="ir-fill ${barCls}" style="inline-size:${pct}%"></span></span>
               <span class="ir-pct">${esc(pctText)}</span>
-            </span>
+            </span>`}
           </a>
         </li>`;
       }
@@ -896,7 +893,8 @@
 
   function aboutView() {
     currentIssueDate = null;
-    app.innerHTML = `<div class="about">${T().aboutHtml}</div>`;
+    app.innerHTML = `<div class="about">${T().aboutHtml}<p class="about-updated"><time id="about-updated"></time></p></div>`;
+    applyEdition();
   }
 
   // the search ignores case, and lets ' ׳ ’, " ״ “ ”, and space / hyphen / maqaf stand for one another
